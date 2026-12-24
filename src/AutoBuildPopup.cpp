@@ -1051,17 +1051,17 @@ void AutoBuildPopup::pickAndAnalyzeSongFile() {
                 return;
             }
 
-            std::string path = geode::utils::string::pathToString(*optPath);
+            std::string path = optPath->string();
             ab::SongAnalysis analysis;
             std::string err;
             float offsetSec = static_cast<float>(ab::BuildState::get().layout.songOffsetMs) / 1000.0f;
             // Keep a private copy: Android picker paths can be temporary.
-            std::string name = geode::utils::string::pathToString(optPath->filename());
+            auto part = optPath->filename(); std::string name = part ? part->string() : "song";
             auto copy = Mod::get()->getSaveDir() / "sync-song";
-            copy += optPath->extension();
+            if (auto ext = optPath->extension()) { copy += '.'; copy += asp::fs::PathView(*ext); }
             std::error_code ec;
-            std::filesystem::copy_file(*optPath, copy, std::filesystem::copy_options::overwrite_existing, ec);
-            if (!ec) path = geode::utils::string::pathToString(copy);
+            std::string from = optPath->string(), to = copy.string(); std::filesystem::copy_file(std::u8string(from.begin(), from.end()), std::u8string(to.begin(), to.end()), std::filesystem::copy_options::overwrite_existing, ec);
+            if (!ec) path = copy.string();
             // Level song offset also applies to the Jukebox replacement.
             if (selfRef->m_editorUI->m_editorLayer->m_levelSettings) {
                 offsetSec = selfRef->m_editorUI->m_editorLayer->m_levelSettings->m_songOffset;
