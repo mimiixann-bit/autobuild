@@ -1,90 +1,15 @@
 {
-  "geode": "6.1.0",
-  "gd": {
-    "win": "2.2091",
-    "android": "2.2091",
-    "mac": "2.2091",
-    "ios": "2.2091"
-  },
-  "version": "v2.2.0",
-  "id": "mimiixann.autobuild",
-  "name": "Auto Build Suite",
-  "developer": "mimiixann",
-  "description": "Unified Auto Deco & Song-Synced Auto Layout suite with 12+ customizable styles, 3D depth, audio upload beat sync, and cross-device Liquid Glass UI.",
-  "dependencies": {
-    "geode.node-ids": ">=1.14.0"
-  },
+  "geode": "6.0.0",
+  "gd": { "win": "2.2091", "android": "2.2091" },
+  "id": "myname.auto-builder",
+  "name": "Auto Builder",
+  "version": "v1.0.0",
+  "developer": "myname",
+  "description": "Auto layout dan auto deco di editor.",
   "settings": {
-    "language": {
-      "type": "string",
-      "name": "Language / Bahasa",
-      "description": "UI language for Auto Build Suite.",
-      "default": "Bahasa Indonesia",
-      "one-of": [
-        "Bahasa Indonesia",
-        "English"
-      ]
-    },
-    "accent-theme": {
-      "type": "string",
-      "name": "Accent Theme",
-      "description": "Liquid Glass accent color.",
-      "default": "Cyan",
-      "one-of": [
-        "Cyan",
-        "Violet",
-        "Emerald",
-        "Sunset",
-        "Crimson",
-        "Gold"
-      ]
-    },
-    "glass-mode": {
-      "type": "string",
-      "name": "Liquid Glass Mode",
-      "description": "Auto uses GLSL shader when supported and falls back cleanly on unsupported GPUs.",
-      "default": "Auto",
-      "one-of": [
-        "Auto",
-        "Shader",
-        "Compatible"
-      ]
-    },
-    "glass-editor-buttons": {
-      "type": "bool",
-      "name": "Liquid Glass Editor Buttons",
-      "description": "Apply Liquid Glass styling to Geometry Dash editor buttons.",
-      "default": true
-    },
-    "glass-glint": {
-      "type": "bool",
-      "name": "Liquid Glass Glint",
-      "description": "Animated light glint across Liquid Glass buttons.",
-      "default": true
-    },
-    "glass-opacity": {
-      "type": "int",
-      "name": "Panel & Glass Opacity",
-      "description": "Background opacity for panels and Liquid Glass.",
-      "default": 225,
-      "min": 110,
-      "max": 255
-    },
-    "deco-group-id": {
-      "type": "int",
-      "name": "Auto Deco Group ID",
-      "description": "Group ID tagged on auto-decorated objects so they can be stripped cleanly.",
-      "default": 990,
-      "min": 1,
-      "max": 9999
-    },
-    "layout-group-id": {
-      "type": "int",
-      "name": "Auto Layout Group ID",
-      "description": "Group ID tagged on auto-generated layout objects.",
-      "default": 991,
-      "min": 1,
-      "max": 9999
-    }
+    "style": { "name": "Gaya Deco", "type": "string", "default": "tech", "one-of": ["tech", "hell", "modern"] },
+    "density": { "name": "Kepadatan Deco (%)", "type": "int", "default": 55, "min": 10, "max": 100 },
+    "deco-layout": { "name": "Deco otomatis saat Auto Layout", "type": "bool", "default": true },
+    "max-objects": { "name": "Batas objek (0 = tanpa batas)", "type": "int", "default": 0, "min": 0, "max": 100000 }
   }
 }
